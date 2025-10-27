@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Valg - Miljøvennlige valg i hverdagen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'eco-green': '#22c55e',
+                        'eco-blue': '#3b82f6',
+                        'eco-light-green': '#86efac',
+                        'eco-light-blue': '#93c5fd',
+                        'traffic-red': '#ef4444',
+                        'traffic-yellow': '#f59e0b',
+                        'traffic-green': '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-eco-light-green to-eco-light-blue">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-eco-green">🌱 Rent Valg</h1>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" onclick="showSection('home')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium bg-eco-green text-white">
+                        <i class="fas fa-home mr-2"></i>Hjem
+                    </a>
+                    <a href="#search" onclick="showSection('search')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-eco-light-green hover:text-white">
+                        <i class="fas fa-search mr-2"></i>Søk
+                    </a>
+                    <a href="#scan" onclick="showSection('scan')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-eco-light-green hover:text-white">
+                        <i class="fas fa-camera mr-2"></i>Skann
+                    </a>
+                    <a href="#alternatives" onclick="showSection('alternatives')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-eco-light-green hover:text-white">
+                        <i class="fas fa-lightbulb mr-2"></i>Alternativer
+                    </a>
+                    <a href="#quiz" onclick="showSection('quiz')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-eco-light-green hover:text-white">
+                        <i class="fas fa-question-circle mr-2"></i>Quiz
+                    </a>
+                    <a href="#learn" onclick="showSection('learn')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-eco-light-green hover:text-white">
+                        <i class="fas fa-book mr-2"></i>Lær mer
+                    </a>
+                    <a href="#profile" onclick="showSection('profile')" class="nav-link inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-eco-light-green hover:text-white">
+                        <i class="fas fa-user mr-2"></i>Profil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pb-20">
+        <!-- Home Section -->
+        <div id="home-section" class="section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Hero Section -->
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                        Velkommen til Rent Valg 🌱
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Ta tryggere og mer miljøvennlige valg i hverdagen
+                    </p>
+                    
+                    <!-- Quick Actions -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-2 border-eco-light-green hover:border-eco-green cursor-pointer" onclick="showSection('search')">
+                            <i class="fas fa-search text-4xl text-eco-green mb-4"></i>
+                            <h3 class="text-lg font-semibold mb-2">Søk produkter</h3>
+                            <p class="text-gray-600">Finn ut om produktet ditt er trygt</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-2 border-eco-light-blue hover:border-eco-blue cursor-pointer" onclick="showSection('scan')">
+                            <i class="fas fa-camera text-4xl text-eco-blue mb-4"></i>
+                            <h3 class="text-lg font-semibold mb-2">Skann produkt</h3>
+                            <p class="text-gray-600">Skanne strekkode eller QR-kode</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-2 border-eco-light-green hover:border-eco-green cursor-pointer" onclick="showSection('alternatives')">
+                            <i class="fas fa-lightbulb text-4xl text-eco-green mb-4"></i>
+                            <h3 class="text-lg font-semibold mb-2">Bedre alternativer</h3>
+                            <p class="text-gray-600">Finn miljøvennlige alternativer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Fact of the Day -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-sparkles text-eco-green mr-2"></i>
+                        <h2 class="text-2xl font-bold text-gray-900">Dagens fakta</h2>
+                    </div>
+                    <div class="bg-eco-light-green p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2" id="fact-title">
+                            Mikroplast i drikkevannet
+                        </h3>
+                        <p class="text-gray-700" id="fact-content">
+                            En person spiser i gjennomsnitt 5 gram mikroplast per uke - det tilsvarer en kredittkort!
+                        </p>
+                    </div>
+                    <button onclick="nextFact()" class="mt-4 text-eco-green hover:text-eco-blue font-medium">
+                        Se neste fakta →
+                    </button>
+                </div>
+
+                <!-- Popular Products -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Populære produkter</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showProduct('1')">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Teflon stekepanne</h3>
+                                <div class="px-3 py-1 rounded-full text-white text-sm font-medium bg-traffic-red">
+                                    Unngå
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Teflon inneholder PFAS-kjemikalier som kan være skadelige for miljøet og helsen.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Kjøkken</span>
+                                <span class="text-eco-green hover:text-eco-blue font-medium">Se analyse →</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showProduct('3')">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Naturlig sjampo</h3>
+                                <div class="px-3 py-1 rounded-full text-white text-sm font-medium bg-traffic-green">
+                                    Trygt
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Naturlig sjampo uten skadelige kjemikalier og mikroplast.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Hygiene</span>
+                                <span class="text-eco-green hover:text-eco-blue font-medium">Se analyse →</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer" onclick="showProduct('2')">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Plastflaske vann</h3>
+                                <div class="px-3 py-1 rounded-full text-white text-sm font-medium bg-traffic-yellow">
+                                    Moderasjon
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Plastflasker kan frigjøre mikroplast og kjemikalier, spesielt ved varme.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Drikke</span>
+                                <span class="text-eco-green hover:text-eco-blue font-medium">Se analyse →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-eco-green cursor-pointer" onclick="showSection('quiz')">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-question-circle text-eco-green mr-3 text-2xl"></i>
+                            <h3 class="text-xl font-semibold">Test din kunnskap</h3>
+                        </div>
+                        <p class="text-gray-600">Ta quiz om miljøgifter og mikroplast</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-eco-blue cursor-pointer" onclick="showSection('learn')">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-book text-eco-blue mr-3 text-2xl"></i>
+                            <h3 class="text-xl font-semibold">Lær mer</h3>
+                        </div>
+                        <p class="text-gray-600">Les artikler og få tips for et tryggere hjem</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div id="search-section" class="section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-4">Søk produkter</h1>
+                    <p class="text-gray-600">Finn ut om produktet ditt er trygt for miljøet og helsen</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input
+                                    type="text"
+                                    id="search-input"
+                                    placeholder="Søk etter produktnavn, merke eller beskrivelse..."
+                                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green focus:border-transparent"
+                                    onkeyup="filterProducts()"
+                                />
+                            </div>
+                        </div>
+                        <div class="md:w-48">
+                            <select id="category-filter" onchange="filterProducts()" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green focus:border-transparent">
+                                <option value="all">Alle kategorier</option>
+                                <option value="Kjøkken">Kjøkken</option>
+                                <option value="Drikke">Drikke</option>
+                                <option value="Hygiene">Hygiene</option>
+                                <option value="Rengjøring">Rengjøring</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Search results will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-8">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-question-circle text-eco-green mr-3 text-2xl"></i>
+                        <h1 class="text-3xl font-bold text-gray-900">Miljøquiz</h1>
+                    </div>
+                    <p class="text-gray-600">Test din kunnskap om miljøgifter og mikroplast</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Spørsmål <span id="current-q-num">1</span> av <span id="total-q-num">3</span></span>
+                            <span>Poeng: <span id="current-score">0</span>/<span id="total-score">3</span></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div class="bg-eco-green h-2 rounded-full transition-all duration-300" style="width: 33%"></div>
+                        </div>
+                        <h2 class="text-xl font-semibold text-gray-900" id="quiz-question">
+                            Hvor mye mikroplast frigjør en mikrofiberklut ved hver vask?
+                        </h2>
+                    </div>
+                    
+                    <div class="space-y-3 mb-6" id="quiz-options">
+                        <button onclick="selectAnswer(0)" class="quiz-option w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-eco-green hover:bg-eco-light-green transition-colors">
+                            <span class="font-medium mr-3">A.</span>1-2 gram
+                        </button>
+                        <button onclick="selectAnswer(1)" class="quiz-option w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-eco-green hover:bg-eco-light-green transition-colors">
+                            <span class="font-medium mr-3">B.</span>5-10 gram
+                        </button>
+                        <button onclick="selectAnswer(2)" class="quiz-option w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-eco-green hover:bg-eco-light-green transition-colors">
+                            <span class="font-medium mr-3">C.</span>15-20 gram
+                        </button>
+                        <button onclick="selectAnswer(3)" class="quiz-option w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-eco-green hover:bg-eco-light-green transition-colors">
+                            <span class="font-medium mr-3">D.</span>Over 20 gram
+                        </button>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <button onclick="submitAnswer()" id="submit-btn" class="bg-eco-green text-white px-8 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Send svar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other sections would go here -->
+        <div id="scan-section" class="section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">Skann produkt</h1>
+                <div class="text-center">
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <i class="fas fa-camera text-6xl text-eco-green mb-6"></i>
+                        <h2 class="text-2xl font-semibold text-gray-900 mb-4">Simulert skanning</h2>
+                        <p class="text-gray-600 mb-6">I en ekte app ville du kunne skanne strekkoder, QR-koder eller ta bilder av produkter.</p>
+                        <button onclick="simulateScan()" class="bg-eco-green text-white px-8 py-4 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                            Start simulert skanning
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="alternatives-section" class="section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">Bedre alternativer</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Stålstekepanne</h3>
+                        <p class="text-gray-600 mb-4">En stålstekepanne er et trygt og miljøvennlig alternativ til teflon.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Kjøkken</span>
+                            <span class="text-eco-green font-medium">Anbefalt</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Glassflaske</h3>
+                        <p class="text-gray-600 mb-4">Glassflasker er trygge og kan gjenbrukes mange ganger.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Drikke</span>
+                            <span class="text-eco-green font-medium">Anbefalt</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Fast sjampo</h3>
+                        <p class="text-gray-600 mb-4">Fast sjampo er et miljøvennlig alternativ til flytende sjampo.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Hygiene</span>
+                            <span class="text-eco-green font-medium">Anbefalt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="learn-section" class="section hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">Lær mer</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Hva er mikroplast?</h3>
+                        <p class="text-gray-600 mb-4">Mikroplast er små plastpartikler som finnes i mange hverdagsprodukter.</p>
+                        <span class="text-eco-green font-medium">Les mer →</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">PFAS-kjemikalier</h3>
+                        <p class="text-gray-600 mb-4">PFAS-kjemikalier finnes i mange produkter vi bruker daglig.</p>
+                        <span class="text-eco-green font-medium">Les mer →</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Tips for tryggere hjem</h3>
+                        <p class="text-gray-600 mb-4">Enkle endringer du kan gjøre i hjemmet for å redusere eksponering.</p>
+                        <span class="text-eco-green font-medium">Les mer →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile-section" class="section hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-4">Profil</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Kontooversikt</h2>
+                        <div class="space-y-2">
+                            <p class="text-gray-600">Bruker: Gratis bruker</p>
+                            <p class="text-gray-600">Produkter analysert: 12</p>
+                            <p class="text-gray-600">Quiz fullført: 3</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Statistikk</h2>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-eco-green">8</div>
+                                <p class="text-sm text-gray-600">Trygge produkter</p>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-traffic-yellow">3</div>
+                                <p class="text-sm text-gray-600">Moderasjon</p>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-traffic-red">1</div>
+                                <p class="text-sm text-gray-600">Unngå</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Data
+        const products = [
+            { id: '1', name: 'Teflon stekepanne', category: 'Kjøkken', brand: 'Tefal', rating: 'red', description: 'Teflon inneholder PFAS-kjemikalier som kan være skadelige for miljøet og helsen.', microplastics: 85, chemicals: 95, sustainability: 20 },
+            { id: '2', name: 'Plastflaske vann', category: 'Drikke', brand: 'Evian', rating: 'yellow', description: 'Plastflasker kan frigjøre mikroplast og kjemikalier, spesielt ved varme.', microplastics: 70, chemicals: 60, sustainability: 30 },
+            { id: '3', name: 'Naturlig sjampo', category: 'Hygiene', brand: 'Urtekram', rating: 'green', description: 'Naturlig sjampo uten skadelige kjemikalier og mikroplast.', microplastics: 5, chemicals: 10, sustainability: 90 },
+            { id: '4', name: 'Plastmatboks', category: 'Kjøkken', brand: 'IKEA', rating: 'yellow', description: 'Plastmatbokser kan frigjøre kjemikalier, spesielt ved oppvarming.', microplastics: 50, chemicals: 70, sustainability: 40 },
+            { id: '5', name: 'Mikrofiberklut', category: 'Rengjøring', brand: 'Vileda', rating: 'red', description: 'Mikrofiberkluter frigjør mikroplast ved hver vask.', microplastics: 95, chemicals: 30, sustainability: 10 },
+            { id: '6', name: 'Økologisk te', category: 'Drikke', brand: 'Pukka', rating: 'green', description: 'Økologisk te uten pesticider og skadelige kjemikalier.', microplastics: 0, chemicals: 5, sustainability: 95 }
+        ];
+
+        const facts = [
+            { title: 'Mikroplast i drikkevannet', content: 'En person spiser i gjennomsnitt 5 gram mikroplast per uke - det tilsvarer en kredittkort!' },
+            { title: 'PFAS-kjemikalier', content: 'PFAS-kjemikalier kalles "evighetskjemikalier" fordi de aldri brytes ned i naturen.' },
+            { title: 'Plast i havet', content: 'Det er anslått at det vil være mer plast enn fisk i havet innen 2050.' },
+            { title: '👶 Babyer og miljøgifter', content: 'Babyer har høyere eksponering for miljøgifter enn voksne fordi de kryper på gulvet, putter ting i munnen og har høyere pustefrekvens.' },
+            { title: 'Ftalater i plastleker', content: 'Myke plastleker kan inneholde ftalater – en gruppe kjemikalier som kan påvirke hormonbalansen.' },
+            { title: 'Mikroplast fra klær', content: 'Syntetiske klær som fleece og polyester slipper ut mikroplast hver gang de vaskes – et vaskeposefilter kan redusere dette.' },
+            { title: 'BPA i plastprodukter', content: 'Glassflasker og BPA-frie produkter er tryggere valg for små barn – BPA (bisfenol A) er en miljøgift som kan lekke fra plast.' }
+        ];
+
+        let currentFactIndex = 0;
+        let selectedAnswer = null;
+        let currentQuestion = 0;
+        let quizScore = 0;
+
+        const questions = [
+            {
+                question: 'Hvor mye mikroplast frigjør en mikrofiberklut ved hver vask?',
+                options: ['0.01-0.05 gram', '0.1-0.5 gram', '1-2 gram', '5-10 gram'],
+                correct: 1,
+                explanation: 'En mikrofiberklut frigjør 0.1-0.5 gram mikroplast ved hver vask. Dette kan høres lite ut, men ganger antall vask blir det mye mikroplast i miljøet!'
+            },
+            {
+                question: 'Hva er mikroplast?',
+                options: ['Små plastbiter under 5 mm', 'En type plast som løser seg opp i vann', 'Plast laget for mikroskopbruk'],
+                correct: 0,
+                explanation: 'Mikroplast er definert som plastpartikler som er mindre enn 5 mm. Disse små plastbitene finnes overalt i miljøet vårt!'
+            },
+            {
+                question: 'Hva betyr det når et produkt er merket med "Svanemerket"?',
+                options: ['Det er laget i Norge', 'Det er testet på dyr', 'Det inneholder færre helse- og miljøskadelige stoffer'],
+                correct: 2,
+                explanation: 'Svanemerket er det offisielle nordiske miljømerket og garanterer at produktet inneholder færre helse- og miljøskadelige stoffer enn tilsvarende produkter.'
+            }
+        ];
+
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('bg-eco-green', 'text-white');
+                link.classList.add('text-gray-700');
+            });
+            
+            event.target.closest('.nav-link').classList.add('bg-eco-green', 'text-white');
+            event.target.closest('.nav-link').classList.remove('text-gray-700');
+
+            // Load section-specific content
+            if (sectionName === 'search') {
+                loadSearchResults();
+            }
+        }
+
+        // Fun facts
+        function nextFact() {
+            currentFactIndex = (currentFactIndex + 1) % facts.length;
+            document.getElementById('fact-title').textContent = facts[currentFactIndex].title;
+            document.getElementById('fact-content').textContent = facts[currentFactIndex].content;
+        }
+
+        // Search functionality
+        function loadSearchResults() {
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                const ratingColor = product.rating === 'green' ? 'bg-traffic-green' : 
+                                  product.rating === 'yellow' ? 'bg-traffic-yellow' : 'bg-traffic-red';
+                const ratingText = product.rating === 'green' ? 'Trygt' : 
+                                 product.rating === 'yellow' ? 'Moderasjon' : 'Unngå';
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer';
+                productCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">${product.name}</h3>
+                        <div class="px-3 py-1 rounded-full text-white text-sm font-medium ${ratingColor}">
+                            ${ratingText}
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">${product.description}</p>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Mikroplast:</span>
+                            <span class="font-medium">${product.microplastics}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-red-500 h-2 rounded-full" style="width: ${product.microplastics}%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">${product.category}</span>
+                        <span class="text-eco-green hover:text-eco-blue font-medium">Se full analyse →</span>
+                    </div>
+                `;
+                productCard.onclick = () => showProduct(product.id);
+                resultsContainer.appendChild(productCard);
+            });
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const category = document.getElementById('category-filter').value;
+            
+            const filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) ||
+                                   product.brand.toLowerCase().includes(searchTerm) ||
+                                   product.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = category === 'all' || product.category === category;
+                return matchesSearch && matchesCategory;
+            });
+            
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">Ingen produkter funnet</h3>
+                        <p class="text-gray-600">Prøv å endre søkeordene eller kategorien</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const ratingColor = product.rating === 'green' ? 'bg-traffic-green' : 
+                                  product.rating === 'yellow' ? 'bg-traffic-yellow' : 'bg-traffic-red';
+                const ratingText = product.rating === 'green' ? 'Trygt' : 
+                                 product.rating === 'yellow' ? 'Moderasjon' : 'Unngå';
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow cursor-pointer';
+                productCard.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">${product.name}</h3>
+                        <div class="px-3 py-1 rounded-full text-white text-sm font-medium ${ratingColor}">
+                            ${ratingText}
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">${product.description}</p>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Mikroplast:</span>
+                            <span class="font-medium">${product.microplastics}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-red-500 h-2 rounded-full" style="width: ${product.microplastics}%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">${product.category}</span>
+                        <span class="text-eco-green hover:text-eco-blue font-medium">Se full analyse →</span>
+                    </div>
+                `;
+                productCard.onclick = () => showProduct(product.id);
+                resultsContainer.appendChild(productCard);
+            });
+        }
+
+        function showProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                alert(`Produktanalyse for ${product.name}:\n\nMiljøvurdering: ${product.rating}\nMikroplast: ${product.microplastics}%\nKjemikalier: ${product.chemicals}%\nBærekraft: ${product.sustainability}%\n\n${product.description}`);
+            }
+        }
+
+        // Quiz functionality
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            document.querySelectorAll('.quiz-option').forEach((option, index) => {
+                option.classList.remove('border-eco-green', 'bg-eco-light-green');
+                option.classList.add('border-gray-200');
+            });
+            
+            document.querySelectorAll('.quiz-option')[answerIndex].classList.add('border-eco-green', 'bg-eco-light-green');
+            document.querySelectorAll('.quiz-option')[answerIndex].classList.remove('border-gray-200');
+            
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+            
+            const isCorrect = selectedAnswer === questions[currentQuestion].correct;
+            const explanation = questions[currentQuestion].explanation;
+            
+            if (isCorrect) {
+                quizScore++;
+                // Update score immediately
+                document.getElementById('current-score').textContent = quizScore;
+            }
+            
+            // Show result
+            document.querySelectorAll('.quiz-option').forEach((option, index) => {
+                if (index === questions[currentQuestion].correct) {
+                    option.classList.add('border-traffic-green', 'bg-green-50', 'text-green-800');
+                } else if (index === selectedAnswer && index !== questions[currentQuestion].correct) {
+                    option.classList.add('border-traffic-red', 'bg-red-50', 'text-red-800');
+                } else {
+                    option.classList.add('border-gray-200', 'bg-gray-50', 'text-gray-600');
+                }
+                option.disabled = true;
+            });
+            
+            // Show explanation
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = 'mt-6 p-4 bg-eco-light-green rounded-lg';
+            explanationDiv.id = 'explanation-box';
+            explanationDiv.innerHTML = `
+                <h3 class="font-semibold text-gray-900 mb-2">${isCorrect ? '✅ Riktig svar!' : '❌ Feil svar'}</h3>
+                <p class="text-gray-700">${explanation}</p>
+            `;
+            document.querySelector('#quiz-section .bg-white').appendChild(explanationDiv);
+            
+            // Hide submit button and show next button
+            document.getElementById('submit-btn').style.display = 'none';
+            
+            // Check if there are more questions
+            if (currentQuestion < questions.length - 1) {
+                const nextBtn = document.createElement('button');
+                nextBtn.id = 'next-btn';
+                nextBtn.className = 'bg-eco-blue text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors';
+                nextBtn.textContent = 'Neste spørsmål →';
+                nextBtn.onclick = nextQuestion;
+                document.querySelector('#quiz-section .flex.justify-center').appendChild(nextBtn);
+            } else {
+                // Show final results
+                const finishBtn = document.createElement('button');
+                finishBtn.id = 'finish-btn';
+                finishBtn.className = 'bg-eco-green text-white px-8 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors';
+                finishBtn.textContent = 'Se resultater';
+                finishBtn.onclick = showQuizResults;
+                document.querySelector('#quiz-section .flex.justify-center').appendChild(finishBtn);
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            selectedAnswer = null;
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.querySelector('#quiz-section .bg-eco-green').style.width = progress + '%';
+            
+            // Update question number and score display
+            document.getElementById('current-q-num').textContent = currentQuestion + 1;
+            document.getElementById('current-score').textContent = quizScore;
+            
+            // Update question
+            document.getElementById('quiz-question').textContent = questions[currentQuestion].question;
+            
+            // Update options
+            const optionsHtml = questions[currentQuestion].options.map((option, index) => `
+                <button onclick="selectAnswer(${index})" class="quiz-option w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-eco-green hover:bg-eco-light-green transition-colors">
+                    <span class="font-medium mr-3">${String.fromCharCode(65 + index)}.</span>${option}
+                </button>
+            `).join('');
+            document.getElementById('quiz-options').innerHTML = optionsHtml;
+            
+            // Reset buttons
+            document.getElementById('submit-btn').style.display = 'inline-block';
+            document.getElementById('submit-btn').disabled = true;
+            
+            // Remove next button and explanation
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) nextBtn.remove();
+            const explanationBox = document.getElementById('explanation-box');
+            if (explanationBox) explanationBox.remove();
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((quizScore / questions.length) * 100);
+            let message = '';
+            let emoji = '';
+            
+            if (percentage >= 80) {
+                message = 'Fantastisk! Du har god kunnskap om miljøgifter og mikroplast! 🌟';
+                emoji = '🏆';
+            } else if (percentage >= 60) {
+                message = 'Bra jobbet! Du er på god vei til å bli en miljøekspert! 👍';
+                emoji = '👏';
+            } else {
+                message = 'Du har lært noe nytt i dag! Prøv gjerne igjen. 📚';
+                emoji = '💪';
+            }
+            
+            const resultsHtml = `
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">${emoji}</div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Quiz fullført!</h2>
+                    <div class="text-5xl font-bold text-eco-green mb-4">${quizScore}/${questions.length}</div>
+                    <div class="text-2xl text-gray-700 mb-4">${percentage}% riktig</div>
+                    <p class="text-lg text-gray-600 mb-6">${message}</p>
+                    <button onclick="restartQuiz()" class="bg-eco-green text-white px-8 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                        Ta quiz på nytt
+                    </button>
+                </div>
+            `;
+            
+            document.querySelector('#quiz-section .bg-white').innerHTML = resultsHtml;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            
+            // Reload the quiz section
+            location.reload();
+        }
+
+        function simulateScan() {
+            alert('Simulert skanning fullført! I en ekte app ville dette identifisert et produkt og vist miljøanalyse.');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSearchResults();
+            // Initialize quiz totals
+            document.getElementById('total-q-num').textContent = questions.length;
+            document.getElementById('total-score').textContent = questions.length;
+        });
+    </script>
+</body>
+</html>
